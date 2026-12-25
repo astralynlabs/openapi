@@ -1,0 +1,2661 @@
+{
+  "info": {
+    "name": "AstralynLabs API",
+    "_postman_id": "7c2e9a14-6b8f-4d31-9e55-2a0c8f17b4d6",
+    "description": "Postman collection generated from the public OpenAPI 3.1 specification at https://api.astralynlabs.com/openapi.json.\n\nBase URL: https://api.astralynlabs.com\nAuthentication: X-API-Key: {{apiKey}}\n\nThe public docs list the /api/v1/... paths. The specification also includes /api/developer/v1/... aliases, grouped separately.\n\nDocs: https://astralynlabs.com/docs\nThe Free plan includes 10,000 calls/month across all APIs, with no card required. Developer teams are onboarded by invitation: https://astralynlabs.com/signup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.astralynlabs.com"
+    },
+    {
+      "key": "apiKey",
+      "value": "YOUR_ASTRALYNLABS_API_KEY"
+    },
+    {
+      "key": "subscription_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Astronomy — Panchang",
+      "item": [
+        {
+          "name": "Daily Panchang for a coordinate and date — GET /api/v1/astronomy/panchang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/panchang?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "panchang"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Determines which astronomical events fall inside the day."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris, but does not measurably change the published times: horizon dip is not applied, so the effect is below one millisecond even at 2,000 m. See docs/PANCHANG-API.md.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame: LAHIRI, FAGAN_BRADLEY, RAMAN or KRISHNAMURTI.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Daily Panchang for a coordinate and date\n\nReturns the five limbs of the Panchanga (vara, tithi, nakshatra, yoga, karana) governing a civil day at a given location, with the instant each limb ends, plus sunrise, sunset, moonrise and moonset.\n\n**Day rule.** The limb in force at local sunrise governs the whole Vedic day (`day_rule: sunrise-prevailing`). This is a convention, not a fact — it is stated in every response so a result is always attributable to the rule that produced it.\n\n**Inputs are explicit.** Coordinates and IANA timezone are required; nothing is inferred from the server's clock or location. `place` is a label echoed back and is never used in a calculation.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`."
+          }
+        },
+        {
+          "name": "Rahu, Gulika and Yamaganda Kalam, and Choghadiya — GET /api/v1/astronomy/muhurat/windows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/muhurat/windows?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "muhurat",
+                "windows"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame: LAHIRI, FAGAN_BRADLEY, RAMAN or KRISHNAMURTI. Carried in `meta` for reproducibility; these windows depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "include_choghadiya",
+                  "value": "true",
+                  "description": "Include all sixteen Choghadiya periods. Costs a second horizon computation; billed the same.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Rahu, Gulika and Yamaganda Kalam, and Choghadiya\n\nReturns the muhurat systems that are defined as fixed divisions of the day: Rahu Kalam, Gulika Kalam and Yamaganda Kalam are each one eighth of the daylight interval, selected by weekday; Choghadiya divides daylight and night into eight parts each.\n\n**What this endpoint is not.** It does not evaluate ceremony-specific muhurat (marriage, griha pravesh, vehicle purchase). Those depend on a rule corpus that is not yet part of the published engine, and this API will not guess at them. See the API catalogue for their status.\n\n**Choghadiya is opt-in.** Set `include_choghadiya=true` to receive all sixteen periods. It is off by default because the night periods are bounded by the FOLLOWING day's sunrise, which costs a second horizon computation. Night periods carry timestamps on the next civil date; that is correct, because they belong to the Vedic day that opened at the preceding sunrise.\n\nBilled as one request whether or not Choghadiya is included."
+          }
+        },
+        {
+          "name": "Hora and Gowri Panchangam — GET /api/v1/astronomy/muhurat/day-periods",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/muhurat/day-periods?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "muhurat",
+                "day-periods"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred: it determines which horizon events bound the day."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame, carried in `meta` for reproducibility. These periods depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Hora and Gowri Panchangam\n\nReturns two further weekday-sequenced divisions of the day, each computed from the true local sunrise, sunset and following sunrise:\n\n**Hora** — twenty-four periods, twelve dividing daylight and twelve dividing night, each named for a ruling graha. The cycle is unbroken across sunset, and each civil day opens on its own weekday's ruler.\n\n**Gowri Panchangam** — sixteen periods, eight per half. Each carries the traditional classification attached to its name. Gowri is a REGIONAL system; `gowri.tradition` reports the only attribution the source engine establishes, and this API does not present it as a universal canon.\n\n**These are divisions of the day, not ceremony muhurat.** The endpoint says nothing about whether a moment suits marriage, griha pravesh or any other activity. See the API catalogue for the status of ceremony-specific timing.\n\n**No score.** Where a period carries a `classification` it reproduces a traditional label belonging to that period's name. Nothing here is ranked and no auspiciousness value is computed.\n\n**Night periods carry next-day timestamps.** They are bounded by the following sunrise and belong to the day that opened at this one. Both halves are returned together and billed as one request because they share the same horizon computations."
+          }
+        },
+        {
+          "name": "Named muhurta windows anchored to sunrise and sunset — GET /api/v1/astronomy/muhurat/muhurta-windows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/muhurat/muhurta-windows?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "muhurat",
+                "muhurta-windows"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame, carried in `meta` for reproducibility. These windows depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "include_nishita",
+                  "value": "false",
+                  "description": "Include Nishita Muhurta. Costs a second horizon computation; billed the same.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Named muhurta windows anchored to sunrise and sunset\n\nReturns the named windows that traditional timekeeping locates relative to the Sun's own horizon events: **Brahma Muhurta**, **Pratah Sandhya**, **Vijaya Muhurta**, **Godhuli Muhurta**, **Sayahna Sandhya**, and optionally **Nishita Muhurta**.\n\n**Two constructions, and the response says which.** A window whose `rule` is `fifteenth-part-of-daylight` is one of the fifteen equal muhurtas of daylight, so its length varies with season and latitude — from about 35 minutes on a London midwinter day to about 65 minutes in midsummer. A window whose `rule` begins `fixed-offset-from-` is a constant number of minutes from sunrise, sunset or the midpoint of night, and has the same length everywhere.\n\n**Nishita is opt-in.** Set `include_nishita=true`. It is centred on the midpoint between sunset and the FOLLOWING sunrise, so it costs a second horizon computation; billed the same either way. Its timestamps normally fall on the next civil date, which is correct.\n\n**What this endpoint does not return.** Abhijit and Dur Muhurtam are served by `/muhurat/abhijit-dur-muhurtam`, and Amrit Kaal and Varjyam by `/muhurat/amrit-kaal-varjyam`.\n\n**No score.** `classification` reproduces the traditional label carried by a window's name. This API ranks nothing and computes no auspiciousness value."
+          }
+        },
+        {
+          "name": "Abhijit Muhurta and Dur Muhurtam for one day — GET /api/v1/astronomy/muhurat/abhijit-dur-muhurtam",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/muhurat/abhijit-dur-muhurtam?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "muhurat",
+                "abhijit-dur-muhurtam"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Carried in `meta` for reproducibility. These windows depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Abhijit Muhurta and Dur Muhurtam for one day\n\n**Abhijit** is the 8th of the fifteen equal muhurtas of daylight. **Dur Muhurtam** is one or two muhurtas fixed by weekday: Sunday 14; Monday 9 and 12; Tuesday 4 and the 7th muhurta of the night; Wednesday 8; Thursday 6 and 12; Friday 4 and 9; Saturday 1 and 2. That is drikpanchang.com's table, and the response matches its published times.\n\n**On Wednesday, Dur Muhurtam supersedes Abhijit.** Wednesday's Dur Muhurtam is the 8th muhurta, the same interval as Abhijit, so `abhijit` is null on Wednesday and `abhijit_note` says why. drikpanchang.com publishes Abhijit as 'None' on Wednesday, and panchang.cloud classifies Wednesday's Abhijit as a Durmuhurtha.\n\n**Tuesday's night muhurta** is measured against the FOLLOWING sunrise, which the response then includes as `next_sunrise`.\n\n**No score.** `classification` is the traditional label carried by the name."
+          }
+        },
+        {
+          "name": "Amrit Kaal and Varjyam for one Vedic day — GET /api/v1/astronomy/muhurat/amrit-kaal-varjyam",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/muhurat/amrit-kaal-varjyam?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "muhurat",
+                "amrit-kaal-varjyam"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame. Changes the nakshatra boundaries and therefore every window.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Amrit Kaal and Varjyam for one Vedic day\n\nBoth windows are measured INTO the Moon's nakshatra, not into the day. The nakshatra's actual span, from the instant the Moon entered it to the instant it leaves, is divided into sixty ghatis, so a ghati here is 19.5 to 26.6 minutes, not 24. Each nakshatra has a tabulated offset, and the window is the four ghatis starting there. Varjyam uses the published Drik starts and Amrit Kaal Prashnamarga's Amrita Ghatika column, and the response matches drikpanchang.com's published times.\n\n**The day is sunrise to the next sunrise**, and a window belongs to the day it STARTS in, so a window can carry the next civil date and still be this day's. A day usually has one of each, and can have none or two. `spans` gives every nakshatra the day touches, with both boundaries solved rather than assumed, so a consumer can check any window from `spans[].start`, `ghati_minutes` and `offset_ghatis`.\n\n**The nakshatra is geocentric**, like every Panchang limb here. A topocentric Moon can name a different nakshatra for up to about two hours near a boundary.\n\n**No score.** `classification` is the traditional label carried by the name."
+          }
+        },
+        {
+          "name": "Ekadashi, Purnima, Amavasya and Sankranti in a date range — GET /api/v1/astronomy/calendar/events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/calendar/events?start=2026-12-01&end=2026-12-31&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "calendar",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-12-01",
+                  "description": "First civil date of the range, inclusive."
+                },
+                {
+                  "key": "end",
+                  "value": "2026-12-31",
+                  "description": "Last civil date of the range, inclusive. At most 366 days from `start`."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north. Determines sunrise, which decides the observance date of lunar events."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name. Decides which local date an event falls on — near midnight that is a real one-day difference."
+                },
+                {
+                  "key": "types",
+                  "value": "",
+                  "description": "Comma-separated subset of: ekadashi, purnima, amavasya, sankranti. Omit for all. Unknown types are rejected rather than ignored.",
+                  "disabled": true
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame. Materially affects Sankranti instants.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Ekadashi, Purnima, Amavasya and Sankranti in a date range\n\nReturns the Hindu calendar observances whose DATE IS THEIR DEFINITION: Ekadashi (the eleventh tithi, twice a lunar month), Purnima, Amavasya and Sankranti (the Sun entering a rashi).\n\n**Two shapes of event.** Lunar events occupy a tithi and carry `starts_at` and `ends_at`; their `date` is the observance date under the sunrise-prevailing rule. Sankranti is an instant and carries `occurs_at` instead. Branch on `type` rather than assuming both are present.\n\n**Named festivals are not included.** Diwali, Holi, Navaratri and the rest are resolved from a regional observance corpus with vyaapti rules that is not yet part of the published engine. Asking for them returns 400 rather than an empty list.\n\n**Range limit.** Up to 366 days per request. One request covers the whole range and is billed as one, because a month of calendar data shares almost all of its computation."
+          }
+        },
+        {
+          "name": "Generic marriage Muhurta over a date range — PREVIEW — GET /api/v1/astronomy/muhurat/marriage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/muhurat/marriage?start=2026-12-01&end=2026-12-31&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "muhurat",
+                "marriage"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-12-01",
+                  "description": "First civil date of the range, inclusive."
+                },
+                {
+                  "key": "end",
+                  "value": "2026-12-31",
+                  "description": "Last civil date of the range, inclusive. At most 366 days from `start`."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north. Determines sunrise, which opens the Vedic day, and the ascendant, which the moment-level rule reads."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east. The ascendant is the one observer-dependent quantity in the chart, so two cities can elect different windows on the same date."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred: it decides which instants fall inside the day."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame: LAHIRI, FAGAN_BRADLEY, RAMAN or KRISHNAMURTI. Materially moves the ascendant and therefore the window edges.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Never used in a calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Generic marriage Muhurta over a date range — PREVIEW\n\n**PREVIEW. This endpoint does not yet implement the complete set of traditional marriage-election conditions.** It applies the subset of the declared ruleset that is adjudicated against the primary text AND computable today, and it reports every rule it did not apply, with the reason, in `rules_withheld`. Read that list before building on this endpoint.\n\nReturns, for each Vedic day in the range: whether the date qualifies, which intervals survive as candidates, which intervals were removed and by which rule, and the **elected windows** — the intervals that survive the exact-moment rules as well.\n\n**Three different things, and they are not interchangeable.** A *qualifying date* passed the date-level rules. A *candidate interval* survived the interval-level rules; it is NOT a Muhurta. An *elected window* survived the exact-moment rules too, and is the only thing this API offers as elected.\n\n**Windows have astronomical edges.** Every boundary is a located transition — a tithi or nakshatra boundary, a Sankranti, a lunar-month boundary, or an ascendant or graha ingress solved by bisection. No fixed or assumed duration appears anywhere in this response; there is no 'one hour' or 'ten minutes' rounding.\n\n**Empty is an answer.** A qualifying day with no elected window means every candidate interval fell inside a dosha. It is not an error and not a gap.\n\n**Generic only (Level B).** This endpoint accepts no birth date, birth time or birth place, which is the structural guarantee that no personalized rule is evaluated: there is nothing to bind them to. Guna Milan / Ashtakoota, Kuja Dosha, and shuddhi reckoned from a janma rashi are NOT part of this result.\n\n**The current moment-level election is an exclusion.** Jamitra (Vivaha Prakarana, shloka 67) removes time; no positive moment-level requirement executes yet. Its parihara at shloka 68 is withheld because the authority does not enumerate the placements that cancel the dosha, so the elected windows are **narrower** than the authority allows — never wider. `election.exceptions_not_applied` names it.\n\n**No score, no ranking, no 'best time'.** The authority grades nothing here, so neither does this API. Windows are returned in chronological order and in no other.\n\n**Range limit.** Up to 366 days per request, billed as one request.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Subscriptions",
+      "item": [
+        {
+          "name": "List this project's subscriptions — GET /api/v1/astronomy/subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/subscriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "subscriptions"
+              ]
+            },
+            "description": "List this project's subscriptions\n\nReturns every subscription belonging to the calling key's project. Free — listing your own configuration is not a metered computation."
+          }
+        },
+        {
+          "name": "Create an event subscription — POST /api/v1/astronomy/subscriptions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/subscriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "subscriptions"
+              ]
+            },
+            "description": "Create an event subscription\n\nRegisters an HTTPS endpoint to receive signed webhooks when supported Vedic calendar events occur at a given location.\n\n**The signing secret is returned once.** It appears only in this response and cannot be retrieved afterwards. Store it before you do anything else; a lost secret means deleting the subscription and creating a new one.\n\n**Location is part of the subscription.** Latitude, longitude and an IANA timezone are required and are never inferred from the caller's address: the observance date of a lunar event depends on local sunrise, and the local date of a Sankranti depends on the timezone.\n\n**Unknown event types are rejected.** Subscribing to something unsupported would otherwise be discovered months later as silence.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_types\": [\n    \"ekadashi\",\n    \"purnima\",\n    \"amavasya\",\n    \"sankranti\"\n  ],\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"timezone\": \"Asia/Kolkata\",\n  \"webhook_url\": \"https://example.com/astralynlabs-webhook\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read one subscription — GET /api/v1/astronomy/subscriptions/{subscription_id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/subscriptions/:subscription_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "subscriptions",
+                ":subscription_id"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Read one subscription"
+          }
+        },
+        {
+          "name": "Delete a subscription — DELETE /api/v1/astronomy/subscriptions/{subscription_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/subscriptions/:subscription_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "subscriptions",
+                ":subscription_id"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Delete a subscription\n\nStops all future deliveries immediately. Deliveries already awaiting a retry are abandoned rather than re-sent."
+          }
+        },
+        {
+          "name": "Send a test webhook — POST /api/v1/astronomy/subscriptions/{subscription_id}/test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/subscriptions/:subscription_id/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "subscriptions",
+                ":subscription_id",
+                "test"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Send a test webhook\n\nDelivers a signed test payload to the subscription's endpoint immediately, so an integration can be verified without waiting for an astronomical event.\n\nThe payload carries `\"test\": true` and an event of type `test` with a `test_` prefixed id. It is signed exactly like a real delivery, so it exercises the real verification path.\n\nTest deliveries are sent synchronously and are not retried — the response tells you what your endpoint returned."
+          }
+        },
+        {
+          "name": "Recent delivery attempts — GET /api/v1/astronomy/subscriptions/{subscription_id}/deliveries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astronomy/subscriptions/:subscription_id/deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astronomy",
+                "subscriptions",
+                ":subscription_id",
+                "deliveries"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Recent delivery attempts\n\nThe most recent deliveries for this subscription, newest first. Use it to see whether your endpoint is accepting webhooks and why a delivery failed."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Astrology",
+      "item": [
+        {
+          "name": "Vedic birth chart for a birth moment and place — POST /api/v1/astrology/birth-chart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/birth-chart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "birth-chart"
+              ]
+            },
+            "description": "Vedic birth chart for a birth moment and place\n\nComputes a sidereal Vedic birth chart: the nine grahas with their longitudes, rashis, nakshatras and padas; the ascendant (lagna); and the twelve whole-sign bhavas with their occupants.\n\n**This is a computation API, not an interpretation API.** It returns the factual substrate a reading would be built from. There are no predictions, no trait analysis and no natural-language output, and there is no model in the request path.\n\n**POST, not GET.** Date, time and place of birth identify a person, and a query string is written to access logs, proxy caches and browser history by everything it passes through. The birth data travels in the body instead. Nothing is stored: the request is computed and the response returned, and the usage record holds the endpoint and the project, never the birth data.\n\n**Time is the critical input.** The ascendant advances about one degree every four minutes, so a four-minute error can change the lagna's degree materially and a two-hour error will usually change the rashi. The IANA `timezone` is required and never inferred — not from the coordinates, not from the server clock — and the offset in force on that historical date is used, so daylight saving is handled correctly.\n\n**Conventions are published, not assumed.** Every response carries the ayanamsa and its value in degrees, the house system, the node model and the ephemeris, because a chart means nothing without them. Grahas are geocentric; only the ascendant depends on the observer's position.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request against the calling project.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "One divisional chart (varga) for a birth moment and place — POST /api/v1/astrology/varga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/varga",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "varga"
+              ]
+            },
+            "description": "One divisional chart (varga) for a birth moment and place\n\nComputes divisional charts (vargas) from the birth chart. A varga divides each rashi into N parts and maps each part onto a sign of the divisional chart; the Navamsa (D9) and Dasamsa (D10) are the two most used.\n\n**The sixteen classical Shodashavarga divisions, and only those.** D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 and D60. Divisions outside that set — D5, D6, D8, D11 — are rejected rather than computed, because dividing a sign into five parts is arithmetic anyone can do and is not a classical chart. D4 (Chaturthamsa) IS part of the classical set and is included for that reason.\n\n**The mapping rule is published with every chart.** Vargas have competing traditions, and a divisional sign is meaningless without knowing which rule produced it. Each chart carries its `convention` in words, and the rules are frozen by `ruleset_version`. Where traditions compete, one is chosen and stated; a future tradition becomes a versioned option, never a silent change of answer.\n\n**Houses are whole-sign from the divisional lagna**, matching the rashi chart's house system, so the two charts are directly comparable — which is the one thing a divisional chart is for. `vargottama` marks a graha occupying the same sign as in the rashi chart.\n\n**This is a computation API, not an interpretation API.** Each division carries the `significance` it classically has, as a label for the chart. There is no reading, no strength score and no prose.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request against the calling project.\n\nThis endpoint returns a single division. To compute several from one birth chart, use `/vargas`, which computes the underlying positions once.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"division\": \"D9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Several divisional charts (vargas) from one birth chart — POST /api/v1/astrology/vargas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/vargas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "vargas"
+              ]
+            },
+            "description": "Several divisional charts (vargas) from one birth chart\n\nComputes divisional charts (vargas) from the birth chart. A varga divides each rashi into N parts and maps each part onto a sign of the divisional chart; the Navamsa (D9) and Dasamsa (D10) are the two most used.\n\n**The sixteen classical Shodashavarga divisions, and only those.** D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 and D60. Divisions outside that set — D5, D6, D8, D11 — are rejected rather than computed, because dividing a sign into five parts is arithmetic anyone can do and is not a classical chart. D4 (Chaturthamsa) IS part of the classical set and is included for that reason.\n\n**The mapping rule is published with every chart.** Vargas have competing traditions, and a divisional sign is meaningless without knowing which rule produced it. Each chart carries its `convention` in words, and the rules are frozen by `ruleset_version`. Where traditions compete, one is chosen and stated; a future tradition becomes a versioned option, never a silent change of answer.\n\n**Houses are whole-sign from the divisional lagna**, matching the rashi chart's house system, so the two charts are directly comparable — which is the one thing a divisional chart is for. `vargottama` marks a graha occupying the same sign as in the rashi chart.\n\n**This is a computation API, not an interpretation API.** Each division carries the `significance` it classically has, as a label for the chart. There is no reading, no strength score and no prose.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request against the calling project.\n\n**Requested divisions only.** All sixteen are returned only when all sixteen are asked for, so the cost of a call is predictable from the request rather than from a default. The birth chart is computed once and every division is derived from those same positions, so the charts cannot disagree about where a graha was. Repeated divisions are computed once; the order requested is the order returned.\n\nBilled as one request regardless of how many divisions are asked for.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"divisions\": [\n    \"D9\",\n    \"D10\",\n    \"D12\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vimshottari dasha timeline for a birth moment — POST /api/v1/astrology/dasha/vimshottari",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/dasha/vimshottari",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "dasha",
+                "vimshottari"
+              ]
+            },
+            "description": "Vimshottari dasha timeline for a birth moment\n\nVimshottari is the principal Vedic dasha system: a 120-year cycle of nine planetary periods whose starting point is fixed by the Moon's nakshatra at birth, and whose every period subdivides into nine sub-periods by the same proportional rule, five levels deep.\n\n**Conventions are published, because they change the answer.** The year is **365.25 days** exactly — not the Gregorian 365.2425, which drifts a full day over a cycle. The nakshatra width is exactly 360/27, held as a rational rather than a truncated decimal, because the elapsed fraction it produces is multiplied by up to twenty years. Every response states both, and they are frozen by `ruleset_version`.\n\n**The mahadasha at birth is a full period joined partway through**, not a short period the length of the balance. Its sub-periods are subdivided across the whole span, so those that had already elapsed at birth are real periods with timestamps before the birth instant — they are returned when the requested range reaches back to them.\n\n**Read `calculation.time_resolution_note` before trusting a timestamp to the second.** One second of birth-time uncertainty moves a mahadasha boundary by about two hours. A birth time known to the minute carries roughly five days of uncertainty. That is a property of Vimshottari, not of this implementation, and the API states it rather than letting precision be mistaken for accuracy.\n\n**Computation only.** Periods, lords and boundaries. No indication, no prediction, no strength, no quality and no sandhi risk — whether a boundary matters is an interpretive claim this API does not make.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request, whatever depth is asked for.\n\nReturns the timeline at the requested `level`, defaulting to `mahadasha` — the nine periods of the 120-year cycle, the whole life at a glance. Deeper levels over the full cycle are large; use `/dasha/vimshottari/timeline` with a range for those.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"level\": \"mahadasha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The Vimshottari periods in force at an instant — POST /api/v1/astrology/dasha/vimshottari/current",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/dasha/vimshottari/current",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "dasha",
+                "vimshottari",
+                "current"
+              ]
+            },
+            "description": "The Vimshottari periods in force at an instant\n\nVimshottari is the principal Vedic dasha system: a 120-year cycle of nine planetary periods whose starting point is fixed by the Moon's nakshatra at birth, and whose every period subdivides into nine sub-periods by the same proportional rule, five levels deep.\n\n**Conventions are published, because they change the answer.** The year is **365.25 days** exactly — not the Gregorian 365.2425, which drifts a full day over a cycle. The nakshatra width is exactly 360/27, held as a rational rather than a truncated decimal, because the elapsed fraction it produces is multiplied by up to twenty years. Every response states both, and they are frozen by `ruleset_version`.\n\n**The mahadasha at birth is a full period joined partway through**, not a short period the length of the balance. Its sub-periods are subdivided across the whole span, so those that had already elapsed at birth are real periods with timestamps before the birth instant — they are returned when the requested range reaches back to them.\n\n**Read `calculation.time_resolution_note` before trusting a timestamp to the second.** One second of birth-time uncertainty moves a mahadasha boundary by about two hours. A birth time known to the minute carries roughly five days of uncertainty. That is a property of Vimshottari, not of this implementation, and the API states it rather than letting precision be mistaken for accuracy.\n\n**Computation only.** Periods, lords and boundaries. No indication, no prediction, no strength, no quality and no sandhi risk — whether a boundary matters is an interpretive claim this API does not make.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request, whatever depth is asked for.\n\nReturns the chain in force at `at` (default: now), outermost first — mahadasha, antardasha, and so on to the requested `level`, which defaults to `prana` because one chain is cheap at any depth.\n\nThis reads the same engine the timeline endpoints use rather than computing separately, so the two can never disagree. Boundaries are half-open: an instant exactly on one belongs to the period beginning there.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"at\": \"2026-09-09T12:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vimshottari periods within a requested range — POST /api/v1/astrology/dasha/vimshottari/timeline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/dasha/vimshottari/timeline",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "dasha",
+                "vimshottari",
+                "timeline"
+              ]
+            },
+            "description": "Vimshottari periods within a requested range\n\nVimshottari is the principal Vedic dasha system: a 120-year cycle of nine planetary periods whose starting point is fixed by the Moon's nakshatra at birth, and whose every period subdivides into nine sub-periods by the same proportional rule, five levels deep.\n\n**Conventions are published, because they change the answer.** The year is **365.25 days** exactly — not the Gregorian 365.2425, which drifts a full day over a cycle. The nakshatra width is exactly 360/27, held as a rational rather than a truncated decimal, because the elapsed fraction it produces is multiplied by up to twenty years. Every response states both, and they are frozen by `ruleset_version`.\n\n**The mahadasha at birth is a full period joined partway through**, not a short period the length of the balance. Its sub-periods are subdivided across the whole span, so those that had already elapsed at birth are real periods with timestamps before the birth instant — they are returned when the requested range reaches back to them.\n\n**Read `calculation.time_resolution_note` before trusting a timestamp to the second.** One second of birth-time uncertainty moves a mahadasha boundary by about two hours. A birth time known to the minute carries roughly five days of uncertainty. That is a property of Vimshottari, not of this implementation, and the API states it rather than letting precision be mistaken for accuracy.\n\n**Computation only.** Periods, lords and boundaries. No indication, no prediction, no strength, no quality and no sandhi risk — whether a boundary matters is an interpretive claim this API does not make.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request, whatever depth is asked for.\n\nReturns only the periods overlapping `range_start`..`range_end`, at the requested `level` (default `antardasha`). Periods outside the window are never computed, so five levels over one year is cheap where five levels over the full cycle would be 66,429 periods.\n\nA request that would exceed 5,000 periods is **refused**, with the count and how to narrow it — not silently truncated. A clipped timeline is indistinguishable from a complete one at the far end, and a caller would build on it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Classical yoga detection for a birth chart — POST /api/v1/astrology/yogas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/yogas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "yogas"
+              ]
+            },
+            "description": "Classical yoga detection for a birth chart\n\nTests a curated catalogue of classical yogas against the chart and returns each with **structured evidence** for why it fired — the facts, the grahas and the bhavas, each carrying a stable machine key you can switch on.\n\n**Absent yogas are returned too**, so you can tell 'checked and did not hold' from 'not checked'. Filter on `present` for the ones that do.\n\n**There is no strength score.** No defensible calculation exists for most of these yogas, and a plausible-looking number would make the result appear more authoritative than it is. Classical strength assessment is Shadbala's job and a separate product.\n\n**The catalogue is curated, not long.** Yogas whose classical rules do not converge — Neecha Bhanga Raja Yoga and Lakshmi Yoga among them — are listed in `unsupported` with the reason rather than implemented on one arbitrary reading. Every yoga that IS returned carries the exact `convention` applied, because several have variant readings.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"yogas\": [\n    \"gaja_kesari\",\n    \"hamsa\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Classical dosha detection for a birth chart — POST /api/v1/astrology/doshas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/doshas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "doshas"
+              ]
+            },
+            "description": "Classical dosha detection for a birth chart\n\nTests the dosha catalogue against the chart, with structured evidence for each.\n\n**Every dosha declares its provenance.** Several of the best known — Kala Sarpa, Shrapit, the Grahan doshas — are `modern` rather than `classical`: they do not appear in the Parashari corpus. They are computed because they are deterministic and widely requested, but a caller building a product on them should know which they have.\n\n**Mitigating conditions are reported, not applied.** The classical cancellations for Mangal Dosha number in the dozens and the sources disagree. Rather than silently clearing a dosha you asked about, the well-attested mitigations come back in `mitigations` while the dosha stays `present`. You see both facts and decide — auto-cancelling would destroy information and make an interpretive judgement on your behalf.\n\n**Mangal Dosha is reported from all three reference points** — lagna, Chandra and Shukra — separately, because they routinely disagree and a single boolean would erase that.\n\n**No remedies.** Not now and not from this API.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"doshas\": [\n    \"manglik\",\n    \"kala_sarpa\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Graha drishti, dignity and bhava lordship — POST /api/v1/astrology/aspects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/aspects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "aspects"
+              ]
+            },
+            "description": "Graha drishti, dignity and bhava lordship\n\nThe classical rule substrate for a chart: which grahas aspect which bhavas, how well placed each graha is, and who rules each bhava.\n\n**One endpoint, because the questions travel together.** A developer asking what aspects the 7th almost always also wants to know who rules it and how well placed that lord is. Three endpoints would make the common case three metered calls.\n\n**Parashari graha drishti, and it says so.** Every graha aspects the 7th; Mangala also the 4th and 8th, Guru the 5th and 9th, Shani the 3rd and 10th. Jaimini rashi drishti is a different system answering the same question differently and is **not** blended in. What the nodes were given, and what was withheld, is stated in `node_convention`.\n\n**Dignity is the full panchadha maitri** — the natural relationship compounded with the temporal one — and all three tiers are returned so you can see how the compound was reached. Moolatrikona is treated as the degree RANGE it classically is, not as a whole sign, so a graha high in its own sign is reported as own-sign rather than promoted.\n\n**Rahu and Ketu report `supported: false`.** They have no classical dignity the sources agree on; the competing modern tables contradict each other and none is applied.\n\n**Benefic and malefic are chart-resolved.** Chandra is benefic only while bright and Budha takes the nature of its company — a flat list would be wrong for half of all charts.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bhinnashtakavarga and Sarvashtakavarga bindu tables — POST /api/v1/astrology/ashtakavarga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/ashtakavarga",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "ashtakavarga"
+              ]
+            },
+            "description": "Bhinnashtakavarga and Sarvashtakavarga bindu tables\n\nThe classical benefic-point system. For each of seven grahas, each of eight contributors — the same seven plus the lagna — grants a bindu to certain houses counted from where that contributor stands. Summed per rashi that is the graha's Bhinnashtakavarga; the seven added together are the Sarvashtakavarga.\n\n**The totals are the proof.** Each table sums to a fixed classical figure — 48, 49, 39, 54, 56, 52 and 39 — and the Sarvashtakavarga always totals **337**. Those are properties of the tables rather than of any chart, so they hold in every response and a transcription error anywhere in the fifty-six benefic-place rows could not produce them.\n\n**Rahu and Ketu are excluded.** They have no classical benefic-point table, and inventing one would put fabricated numbers in a system whose whole value is that its arithmetic is checkable.\n\n**Both reductions are returned** — trikona shodhana, then ekadhipatya shodhana applied to that result. Several readings of each exist; the ones applied are stated in `shodhana_convention` and frozen by `ruleset_version`.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ashtakoota (Guna Milan) compatibility between two birth moments — POST /api/v1/astrology/matching/ashtakoota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/matching/ashtakoota",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "matching",
+                "ashtakoota"
+              ]
+            },
+            "description": "Ashtakoota (Guna Milan) compatibility between two birth moments\n\nScores the eight kootas — Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi — out of 36, from the two Moon positions.\n\n**Preview.** This Preview does not yet implement the complete set of traditional horoscope-matching conditions. Ashtakoota is complete, every koota and every exception, and pair Mangal (Kuja Dosha) is reported beside it. The scoring convention is a named secondary compilation rather than the frozen primary authority, which is in `data.limitations` and `data.provenance` on every response, not only in this description.\n\n**The variant is named, because variants disagree.** The ruleset is `matching.charak.v1` — Charak, *Elements of Vedic Astrology*, ch. 27, Tables XXVII-2 to XXVII-6. Its `evidence_class` is `SECONDARY_UNVERIFIED`. Where another table was read and deliberately not applied, `provenance.secondary_sources_recorded_not_used` says so, so a total that differs from another site is explicable rather than mysterious. A score published without naming its convention would be an opinion presented as a calculation.\n\n**The birth place is optional, and only Mangal uses it.** Ashtakoota reads only the Moon, which is geocentric: the same longitude from Mumbai or Oslo, so the 36 never depends on the place. Mangal counts houses from the lagna, so it needs `latitude`, `longitude` and an exact `time` for each person; without them `data.mangal` reports `not_assessed`, which is not the same as no Mangal. Both-Manglik cancellation and the Saturn/Rahu/Ketu/Sun counterbalance are reported by name.\n\n**An unknown birth time is supported, not guessed.** Omit `time` and the Moon becomes the arc it travels across that whole civil day; every koota that could change inside the arc returns `withheld`, and so does the total. The Moon covers ~13.2° a day, so expect most kootas to be withheld. Nothing is assumed — noon in particular is not assumed. If the user knows roughly when, send `time_window` (`night`, `morning`, `afternoon` or `evening`): the Moon becomes a six-hour arc and far fewer kootas are withheld.\n\n**Withheld is not zero.** A withheld koota has `points: null` and `withheld: true`. There is **no partial total**: if any koota is withheld, `total` and `band` are null, because the sources score all eight from one Moon position and offer no partial figure.\n\n**Roles matter and are not guessed.** Three kootas are role-ordered in the source tables. Send `roles: \"unknown\"` when you do not know which party is which and those kootas are withheld rather than scored in an assumed direction.\n\n**`reason` is the API contract, `detail` is display text.** Switch on `reason` — e.g. `nadi_moon_lord_eases`, which marks the one recorded product judgement in the ruleset: a Moon-sign-lord exception that eases Nadi dosha without restoring its 8 points. Surface that to a reader; other tables award the full 8 and a user who has checked elsewhere will ask why.\n\n**No recommendation.** No verdict on a marriage, no ranking of candidates, no advice. A `band` is the source's own classical label for a total, with the source's thresholds.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groom\": {\n    \"date\": \"1992-03-04\",\n    \"time\": \"14:35\",\n    \"timezone\": \"Asia/Kolkata\",\n    \"latitude\": 19.076,\n    \"longitude\": 72.8777\n  },\n  \"bride\": {\n    \"date\": \"1992-03-04\",\n    \"time\": \"14:35\",\n    \"timezone\": \"Asia/Kolkata\",\n    \"latitude\": 19.076,\n    \"longitude\": 72.8777\n  },\n  \"roles\": \"known\",\n  \"ayanamsa\": \"LAHIRI\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Personality profile: six natal life-area scores and the element balance — POST /api/v1/astrology/personality",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/astrology/personality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "astrology",
+                "personality"
+              ]
+            },
+            "description": "Personality profile: six natal life-area scores and the element balance\n\nScores six life areas from the birth chart: Career & Authority, Growth & Wealth, Love & Relationships, Health & Home, Action & Ambition and Loss & Liberation. Each area combines its primary house (50%), supporting houses (30%) and natural significators (20%), judged by house lord dignity, placement, occupants and aspects, with Neecha Bhanga applied. The raw value is ranked against 3,000 real charts, so about a quarter of charts read Weak, half Moderate and a quarter Strong, and areas compare fairly.\n\n**Preview.** `scoring_version` names the rules a score was computed under; quote it when storing one.\n\n**An exact birth time is required.** Every area counts houses from the ascendant.\n\n**Computation only.** No narrative, no prediction and no advice.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Platform",
+      "item": [
+        {
+          "name": "Current plan, quota and consumption — GET /api/v1/usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "usage"
+              ]
+            },
+            "description": "Current plan, quota and consumption\n\nReports the calling key's plan, billing state and consumption for the current billing period (a calendar month in UTC). Free — this endpoint does not consume quota, because a client should never have to spend quota to find out it is running out."
+          }
+        },
+        {
+          "name": "Every API product, its status and its endpoints — GET /api/v1/catalogue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/catalogue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalogue"
+              ]
+            },
+            "description": "Every API product, its status and its endpoints\n\nThe authoritative product catalogue. Products marked `coming_soon` carry `blocked_on`, stating what is actually missing. No endpoint is listed for a product that is not available."
+          }
+        },
+        {
+          "name": "Commercial plans and their limits — GET /api/v1/plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "plans"
+              ]
+            },
+            "description": "Commercial plans and their limits\n\nThe plans a project can be on. Served from the same definitions the quota enforcer uses, so a price or limit shown to a developer is the one that will actually be applied."
+          }
+        },
+        {
+          "name": "Is this instance able to serve billable requests? — GET /api/v1/readiness",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/readiness",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ]
+            },
+            "description": "Is this instance able to serve billable requests?\n\nReports whether this instance can actually serve, not merely start.\n\nThe store is READ, not just constructed. Constructing a Firestore client\nsucceeds without any permission to use it, so a check that stopped there\nreported \"ready\" on an instance that failed every single request with a\nPermissionDenied — the readiness check asserting exactly the thing that was\nuntrue. A cheap read is the smallest thing that distinguishes the two."
+          }
+        },
+        {
+          "name": "Is the process up? — GET /api/v1/liveness",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/liveness",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "liveness"
+              ]
+            },
+            "description": "Is the process up?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Astronomy — Panchang · /api/developer/v1 alias",
+      "item": [
+        {
+          "name": "Daily Panchang for a coordinate and date — GET /api/developer/v1/panchang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/panchang?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "panchang"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Determines which astronomical events fall inside the day."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris, but does not measurably change the published times: horizon dip is not applied, so the effect is below one millisecond even at 2,000 m. See docs/PANCHANG-API.md.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame: LAHIRI, FAGAN_BRADLEY, RAMAN or KRISHNAMURTI.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Daily Panchang for a coordinate and date\n\nReturns the five limbs of the Panchanga (vara, tithi, nakshatra, yoga, karana) governing a civil day at a given location, with the instant each limb ends, plus sunrise, sunset, moonrise and moonset.\n\n**Day rule.** The limb in force at local sunrise governs the whole Vedic day (`day_rule: sunrise-prevailing`). This is a convention, not a fact — it is stated in every response so a result is always attributable to the rule that produced it.\n\n**Inputs are explicit.** Coordinates and IANA timezone are required; nothing is inferred from the server's clock or location. `place` is a label echoed back and is never used in a calculation.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`."
+          }
+        },
+        {
+          "name": "Rahu, Gulika and Yamaganda Kalam, and Choghadiya — GET /api/developer/v1/muhurat/windows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/muhurat/windows?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "muhurat",
+                "windows"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame: LAHIRI, FAGAN_BRADLEY, RAMAN or KRISHNAMURTI. Carried in `meta` for reproducibility; these windows depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "include_choghadiya",
+                  "value": "true",
+                  "description": "Include all sixteen Choghadiya periods. Costs a second horizon computation; billed the same.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Rahu, Gulika and Yamaganda Kalam, and Choghadiya\n\nReturns the muhurat systems that are defined as fixed divisions of the day: Rahu Kalam, Gulika Kalam and Yamaganda Kalam are each one eighth of the daylight interval, selected by weekday; Choghadiya divides daylight and night into eight parts each.\n\n**What this endpoint is not.** It does not evaluate ceremony-specific muhurat (marriage, griha pravesh, vehicle purchase). Those depend on a rule corpus that is not yet part of the published engine, and this API will not guess at them. See the API catalogue for their status.\n\n**Choghadiya is opt-in.** Set `include_choghadiya=true` to receive all sixteen periods. It is off by default because the night periods are bounded by the FOLLOWING day's sunrise, which costs a second horizon computation. Night periods carry timestamps on the next civil date; that is correct, because they belong to the Vedic day that opened at the preceding sunrise.\n\nBilled as one request whether or not Choghadiya is included."
+          }
+        },
+        {
+          "name": "Hora and Gowri Panchangam — GET /api/developer/v1/muhurat/day-periods",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/muhurat/day-periods?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "muhurat",
+                "day-periods"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred: it determines which horizon events bound the day."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame, carried in `meta` for reproducibility. These periods depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Hora and Gowri Panchangam\n\nReturns two further weekday-sequenced divisions of the day, each computed from the true local sunrise, sunset and following sunrise:\n\n**Hora** — twenty-four periods, twelve dividing daylight and twelve dividing night, each named for a ruling graha. The cycle is unbroken across sunset, and each civil day opens on its own weekday's ruler.\n\n**Gowri Panchangam** — sixteen periods, eight per half. Each carries the traditional classification attached to its name. Gowri is a REGIONAL system; `gowri.tradition` reports the only attribution the source engine establishes, and this API does not present it as a universal canon.\n\n**These are divisions of the day, not ceremony muhurat.** The endpoint says nothing about whether a moment suits marriage, griha pravesh or any other activity. See the API catalogue for the status of ceremony-specific timing.\n\n**No score.** Where a period carries a `classification` it reproduces a traditional label belonging to that period's name. Nothing here is ranked and no auspiciousness value is computed.\n\n**Night periods carry next-day timestamps.** They are bounded by the following sunrise and belong to the day that opened at this one. Both halves are returned together and billed as one request because they share the same horizon computations."
+          }
+        },
+        {
+          "name": "Named muhurta windows anchored to sunrise and sunset — GET /api/developer/v1/muhurat/muhurta-windows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/muhurat/muhurta-windows?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "muhurat",
+                "muhurta-windows"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame, carried in `meta` for reproducibility. These windows depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "include_nishita",
+                  "value": "false",
+                  "description": "Include Nishita Muhurta. Costs a second horizon computation; billed the same.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Named muhurta windows anchored to sunrise and sunset\n\nReturns the named windows that traditional timekeeping locates relative to the Sun's own horizon events: **Brahma Muhurta**, **Pratah Sandhya**, **Vijaya Muhurta**, **Godhuli Muhurta**, **Sayahna Sandhya**, and optionally **Nishita Muhurta**.\n\n**Two constructions, and the response says which.** A window whose `rule` is `fifteenth-part-of-daylight` is one of the fifteen equal muhurtas of daylight, so its length varies with season and latitude — from about 35 minutes on a London midwinter day to about 65 minutes in midsummer. A window whose `rule` begins `fixed-offset-from-` is a constant number of minutes from sunrise, sunset or the midpoint of night, and has the same length everywhere.\n\n**Nishita is opt-in.** Set `include_nishita=true`. It is centred on the midpoint between sunset and the FOLLOWING sunrise, so it costs a second horizon computation; billed the same either way. Its timestamps normally fall on the next civil date, which is correct.\n\n**What this endpoint does not return.** Abhijit and Dur Muhurtam are served by `/muhurat/abhijit-dur-muhurtam`, and Amrit Kaal and Varjyam by `/muhurat/amrit-kaal-varjyam`.\n\n**No score.** `classification` reproduces the traditional label carried by a window's name. This API ranks nothing and computes no auspiciousness value."
+          }
+        },
+        {
+          "name": "Abhijit Muhurta and Dur Muhurtam for one day — GET /api/developer/v1/muhurat/abhijit-dur-muhurtam",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/muhurat/abhijit-dur-muhurtam?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "muhurat",
+                "abhijit-dur-muhurtam"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Carried in `meta` for reproducibility. These windows depend only on sunrise and sunset.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Abhijit Muhurta and Dur Muhurtam for one day\n\n**Abhijit** is the 8th of the fifteen equal muhurtas of daylight. **Dur Muhurtam** is one or two muhurtas fixed by weekday: Sunday 14; Monday 9 and 12; Tuesday 4 and the 7th muhurta of the night; Wednesday 8; Thursday 6 and 12; Friday 4 and 9; Saturday 1 and 2. That is drikpanchang.com's table, and the response matches its published times.\n\n**On Wednesday, Dur Muhurtam supersedes Abhijit.** Wednesday's Dur Muhurtam is the 8th muhurta, the same interval as Abhijit, so `abhijit` is null on Wednesday and `abhijit_note` says why. drikpanchang.com publishes Abhijit as 'None' on Wednesday, and panchang.cloud classifies Wednesday's Abhijit as a Durmuhurtha.\n\n**Tuesday's night muhurta** is measured against the FOLLOWING sunrise, which the response then includes as `next_sunrise`.\n\n**No score.** `classification` is the traditional label carried by the name."
+          }
+        },
+        {
+          "name": "Amrit Kaal and Varjyam for one Vedic day — GET /api/developer/v1/muhurat/amrit-kaal-varjyam",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/muhurat/amrit-kaal-varjyam?date=2026-12-25&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "muhurat",
+                "amrit-kaal-varjyam"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-25",
+                  "description": "Civil date, YYYY-MM-DD."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north, -90 to 90."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east, -180 to 180."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame. Changes the nakshatra boundaries and therefore every window.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Not used in any calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Amrit Kaal and Varjyam for one Vedic day\n\nBoth windows are measured INTO the Moon's nakshatra, not into the day. The nakshatra's actual span, from the instant the Moon entered it to the instant it leaves, is divided into sixty ghatis, so a ghati here is 19.5 to 26.6 minutes, not 24. Each nakshatra has a tabulated offset, and the window is the four ghatis starting there. Varjyam uses the published Drik starts and Amrit Kaal Prashnamarga's Amrita Ghatika column, and the response matches drikpanchang.com's published times.\n\n**The day is sunrise to the next sunrise**, and a window belongs to the day it STARTS in, so a window can carry the next civil date and still be this day's. A day usually has one of each, and can have none or two. `spans` gives every nakshatra the day touches, with both boundaries solved rather than assumed, so a consumer can check any window from `spans[].start`, `ghati_minutes` and `offset_ghatis`.\n\n**The nakshatra is geocentric**, like every Panchang limb here. A topocentric Moon can name a different nakshatra for up to about two hours near a boundary.\n\n**No score.** `classification` is the traditional label carried by the name."
+          }
+        },
+        {
+          "name": "Ekadashi, Purnima, Amavasya and Sankranti in a date range — GET /api/developer/v1/calendar/events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/calendar/events?start=2026-12-01&end=2026-12-31&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "calendar",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-12-01",
+                  "description": "First civil date of the range, inclusive."
+                },
+                {
+                  "key": "end",
+                  "value": "2026-12-31",
+                  "description": "Last civil date of the range, inclusive. At most 366 days from `start`."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north. Determines sunrise, which decides the observance date of lunar events."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name. Decides which local date an event falls on — near midnight that is a real one-day difference."
+                },
+                {
+                  "key": "types",
+                  "value": "",
+                  "description": "Comma-separated subset of: ekadashi, purnima, amavasya, sankranti. Omit for all. Unknown types are rejected rather than ignored.",
+                  "disabled": true
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame. Materially affects Sankranti instants.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Ekadashi, Purnima, Amavasya and Sankranti in a date range\n\nReturns the Hindu calendar observances whose DATE IS THEIR DEFINITION: Ekadashi (the eleventh tithi, twice a lunar month), Purnima, Amavasya and Sankranti (the Sun entering a rashi).\n\n**Two shapes of event.** Lunar events occupy a tithi and carry `starts_at` and `ends_at`; their `date` is the observance date under the sunrise-prevailing rule. Sankranti is an instant and carries `occurs_at` instead. Branch on `type` rather than assuming both are present.\n\n**Named festivals are not included.** Diwali, Holi, Navaratri and the rest are resolved from a regional observance corpus with vyaapti rules that is not yet part of the published engine. Asking for them returns 400 rather than an empty list.\n\n**Range limit.** Up to 366 days per request. One request covers the whole range and is billed as one, because a month of calendar data shares almost all of its computation."
+          }
+        },
+        {
+          "name": "Generic marriage Muhurta over a date range — PREVIEW — GET /api/developer/v1/muhurat/marriage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/muhurat/marriage?start=2026-12-01&end=2026-12-31&latitude=18.5204&longitude=73.8567&timezone=Asia/Kolkata",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "muhurat",
+                "marriage"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-12-01",
+                  "description": "First civil date of the range, inclusive."
+                },
+                {
+                  "key": "end",
+                  "value": "2026-12-31",
+                  "description": "Last civil date of the range, inclusive. At most 366 days from `start`."
+                },
+                {
+                  "key": "latitude",
+                  "value": "18.5204",
+                  "description": "Degrees north. Determines sunrise, which opens the Vedic day, and the ascendant, which the moment-level rule reads."
+                },
+                {
+                  "key": "longitude",
+                  "value": "73.8567",
+                  "description": "Degrees east. The ascendant is the one observer-dependent quantity in the chart, so two cities can elect different windows on the same date."
+                },
+                {
+                  "key": "timezone",
+                  "value": "Asia/Kolkata",
+                  "description": "IANA timezone name, e.g. 'Asia/Kolkata'. Required and never inferred: it decides which instants fall inside the day."
+                },
+                {
+                  "key": "elevation",
+                  "value": "0",
+                  "description": "Metres above sea level. Accepted and passed to the ephemeris; does not measurably change published times.",
+                  "disabled": true
+                },
+                {
+                  "key": "ayanamsa",
+                  "value": "LAHIRI",
+                  "description": "Sidereal reference frame: LAHIRI, FAGAN_BRADLEY, RAMAN or KRISHNAMURTI. Materially moves the ascendant and therefore the window edges.",
+                  "disabled": true
+                },
+                {
+                  "key": "place",
+                  "value": "Pune",
+                  "description": "Optional label, echoed back. Never used in a calculation.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Generic marriage Muhurta over a date range — PREVIEW\n\n**PREVIEW. This endpoint does not yet implement the complete set of traditional marriage-election conditions.** It applies the subset of the declared ruleset that is adjudicated against the primary text AND computable today, and it reports every rule it did not apply, with the reason, in `rules_withheld`. Read that list before building on this endpoint.\n\nReturns, for each Vedic day in the range: whether the date qualifies, which intervals survive as candidates, which intervals were removed and by which rule, and the **elected windows** — the intervals that survive the exact-moment rules as well.\n\n**Three different things, and they are not interchangeable.** A *qualifying date* passed the date-level rules. A *candidate interval* survived the interval-level rules; it is NOT a Muhurta. An *elected window* survived the exact-moment rules too, and is the only thing this API offers as elected.\n\n**Windows have astronomical edges.** Every boundary is a located transition — a tithi or nakshatra boundary, a Sankranti, a lunar-month boundary, or an ascendant or graha ingress solved by bisection. No fixed or assumed duration appears anywhere in this response; there is no 'one hour' or 'ten minutes' rounding.\n\n**Empty is an answer.** A qualifying day with no elected window means every candidate interval fell inside a dosha. It is not an error and not a gap.\n\n**Generic only (Level B).** This endpoint accepts no birth date, birth time or birth place, which is the structural guarantee that no personalized rule is evaluated: there is nothing to bind them to. Guna Milan / Ashtakoota, Kuja Dosha, and shuddhi reckoned from a janma rashi are NOT part of this result.\n\n**The current moment-level election is an exclusion.** Jamitra (Vivaha Prakarana, shloka 67) removes time; no positive moment-level requirement executes yet. Its parihara at shloka 68 is withheld because the authority does not enumerate the placements that cancel the dosha, so the elected windows are **narrower** than the authority allows — never wider. `election.exceptions_not_applied` names it.\n\n**No score, no ranking, no 'best time'.** The authority grades nothing here, so neither does this API. Windows are returned in chronological order and in no other.\n\n**Range limit.** Up to 366 days per request, billed as one request.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Subscriptions · /api/developer/v1 alias",
+      "item": [
+        {
+          "name": "List this project's subscriptions — GET /api/developer/v1/subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/subscriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "subscriptions"
+              ]
+            },
+            "description": "List this project's subscriptions\n\nReturns every subscription belonging to the calling key's project. Free — listing your own configuration is not a metered computation."
+          }
+        },
+        {
+          "name": "Create an event subscription — POST /api/developer/v1/subscriptions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/subscriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "subscriptions"
+              ]
+            },
+            "description": "Create an event subscription\n\nRegisters an HTTPS endpoint to receive signed webhooks when supported Vedic calendar events occur at a given location.\n\n**The signing secret is returned once.** It appears only in this response and cannot be retrieved afterwards. Store it before you do anything else; a lost secret means deleting the subscription and creating a new one.\n\n**Location is part of the subscription.** Latitude, longitude and an IANA timezone are required and are never inferred from the caller's address: the observance date of a lunar event depends on local sunrise, and the local date of a Sankranti depends on the timezone.\n\n**Unknown event types are rejected.** Subscribing to something unsupported would otherwise be discovered months later as silence.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_types\": [\n    \"ekadashi\",\n    \"purnima\",\n    \"amavasya\",\n    \"sankranti\"\n  ],\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"timezone\": \"Asia/Kolkata\",\n  \"webhook_url\": \"https://example.com/astralynlabs-webhook\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read one subscription — GET /api/developer/v1/subscriptions/{subscription_id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/subscriptions/:subscription_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "subscriptions",
+                ":subscription_id"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Read one subscription"
+          }
+        },
+        {
+          "name": "Delete a subscription — DELETE /api/developer/v1/subscriptions/{subscription_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/subscriptions/:subscription_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "subscriptions",
+                ":subscription_id"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Delete a subscription\n\nStops all future deliveries immediately. Deliveries already awaiting a retry are abandoned rather than re-sent."
+          }
+        },
+        {
+          "name": "Send a test webhook — POST /api/developer/v1/subscriptions/{subscription_id}/test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/subscriptions/:subscription_id/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "subscriptions",
+                ":subscription_id",
+                "test"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Send a test webhook\n\nDelivers a signed test payload to the subscription's endpoint immediately, so an integration can be verified without waiting for an astronomical event.\n\nThe payload carries `\"test\": true` and an event of type `test` with a `test_` prefixed id. It is signed exactly like a real delivery, so it exercises the real verification path.\n\nTest deliveries are sent synchronously and are not retried — the response tells you what your endpoint returned."
+          }
+        },
+        {
+          "name": "Recent delivery attempts — GET /api/developer/v1/subscriptions/{subscription_id}/deliveries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/subscriptions/:subscription_id/deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "subscriptions",
+                ":subscription_id",
+                "deliveries"
+              ],
+              "variable": [
+                {
+                  "key": "subscription_id",
+                  "value": "{{subscription_id}}"
+                }
+              ]
+            },
+            "description": "Recent delivery attempts\n\nThe most recent deliveries for this subscription, newest first. Use it to see whether your endpoint is accepting webhooks and why a delivery failed."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Astrology · /api/developer/v1 alias",
+      "item": [
+        {
+          "name": "Vedic birth chart for a birth moment and place — POST /api/developer/v1/astrology/birth-chart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/birth-chart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "birth-chart"
+              ]
+            },
+            "description": "Vedic birth chart for a birth moment and place\n\nComputes a sidereal Vedic birth chart: the nine grahas with their longitudes, rashis, nakshatras and padas; the ascendant (lagna); and the twelve whole-sign bhavas with their occupants.\n\n**This is a computation API, not an interpretation API.** It returns the factual substrate a reading would be built from. There are no predictions, no trait analysis and no natural-language output, and there is no model in the request path.\n\n**POST, not GET.** Date, time and place of birth identify a person, and a query string is written to access logs, proxy caches and browser history by everything it passes through. The birth data travels in the body instead. Nothing is stored: the request is computed and the response returned, and the usage record holds the endpoint and the project, never the birth data.\n\n**Time is the critical input.** The ascendant advances about one degree every four minutes, so a four-minute error can change the lagna's degree materially and a two-hour error will usually change the rashi. The IANA `timezone` is required and never inferred — not from the coordinates, not from the server clock — and the offset in force on that historical date is used, so daylight saving is handled correctly.\n\n**Conventions are published, not assumed.** Every response carries the ayanamsa and its value in degrees, the house system, the node model and the ephemeris, because a chart means nothing without them. Grahas are geocentric; only the ascendant depends on the observer's position.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request against the calling project.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "One divisional chart (varga) for a birth moment and place — POST /api/developer/v1/astrology/varga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/varga",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "varga"
+              ]
+            },
+            "description": "One divisional chart (varga) for a birth moment and place\n\nComputes divisional charts (vargas) from the birth chart. A varga divides each rashi into N parts and maps each part onto a sign of the divisional chart; the Navamsa (D9) and Dasamsa (D10) are the two most used.\n\n**The sixteen classical Shodashavarga divisions, and only those.** D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 and D60. Divisions outside that set — D5, D6, D8, D11 — are rejected rather than computed, because dividing a sign into five parts is arithmetic anyone can do and is not a classical chart. D4 (Chaturthamsa) IS part of the classical set and is included for that reason.\n\n**The mapping rule is published with every chart.** Vargas have competing traditions, and a divisional sign is meaningless without knowing which rule produced it. Each chart carries its `convention` in words, and the rules are frozen by `ruleset_version`. Where traditions compete, one is chosen and stated; a future tradition becomes a versioned option, never a silent change of answer.\n\n**Houses are whole-sign from the divisional lagna**, matching the rashi chart's house system, so the two charts are directly comparable — which is the one thing a divisional chart is for. `vargottama` marks a graha occupying the same sign as in the rashi chart.\n\n**This is a computation API, not an interpretation API.** Each division carries the `significance` it classically has, as a label for the chart. There is no reading, no strength score and no prose.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request against the calling project.\n\nThis endpoint returns a single division. To compute several from one birth chart, use `/vargas`, which computes the underlying positions once.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"division\": \"D9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Several divisional charts (vargas) from one birth chart — POST /api/developer/v1/astrology/vargas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/vargas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "vargas"
+              ]
+            },
+            "description": "Several divisional charts (vargas) from one birth chart\n\nComputes divisional charts (vargas) from the birth chart. A varga divides each rashi into N parts and maps each part onto a sign of the divisional chart; the Navamsa (D9) and Dasamsa (D10) are the two most used.\n\n**The sixteen classical Shodashavarga divisions, and only those.** D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 and D60. Divisions outside that set — D5, D6, D8, D11 — are rejected rather than computed, because dividing a sign into five parts is arithmetic anyone can do and is not a classical chart. D4 (Chaturthamsa) IS part of the classical set and is included for that reason.\n\n**The mapping rule is published with every chart.** Vargas have competing traditions, and a divisional sign is meaningless without knowing which rule produced it. Each chart carries its `convention` in words, and the rules are frozen by `ruleset_version`. Where traditions compete, one is chosen and stated; a future tradition becomes a versioned option, never a silent change of answer.\n\n**Houses are whole-sign from the divisional lagna**, matching the rashi chart's house system, so the two charts are directly comparable — which is the one thing a divisional chart is for. `vargottama` marks a graha occupying the same sign as in the rashi chart.\n\n**This is a computation API, not an interpretation API.** Each division carries the `significance` it classically has, as a label for the chart. There is no reading, no strength score and no prose.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request against the calling project.\n\n**Requested divisions only.** All sixteen are returned only when all sixteen are asked for, so the cost of a call is predictable from the request rather than from a default. The birth chart is computed once and every division is derived from those same positions, so the charts cannot disagree about where a graha was. Repeated divisions are computed once; the order requested is the order returned.\n\nBilled as one request regardless of how many divisions are asked for.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"divisions\": [\n    \"D9\",\n    \"D10\",\n    \"D12\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vimshottari dasha timeline for a birth moment — POST /api/developer/v1/astrology/dasha/vimshottari",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/dasha/vimshottari",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "dasha",
+                "vimshottari"
+              ]
+            },
+            "description": "Vimshottari dasha timeline for a birth moment\n\nVimshottari is the principal Vedic dasha system: a 120-year cycle of nine planetary periods whose starting point is fixed by the Moon's nakshatra at birth, and whose every period subdivides into nine sub-periods by the same proportional rule, five levels deep.\n\n**Conventions are published, because they change the answer.** The year is **365.25 days** exactly — not the Gregorian 365.2425, which drifts a full day over a cycle. The nakshatra width is exactly 360/27, held as a rational rather than a truncated decimal, because the elapsed fraction it produces is multiplied by up to twenty years. Every response states both, and they are frozen by `ruleset_version`.\n\n**The mahadasha at birth is a full period joined partway through**, not a short period the length of the balance. Its sub-periods are subdivided across the whole span, so those that had already elapsed at birth are real periods with timestamps before the birth instant — they are returned when the requested range reaches back to them.\n\n**Read `calculation.time_resolution_note` before trusting a timestamp to the second.** One second of birth-time uncertainty moves a mahadasha boundary by about two hours. A birth time known to the minute carries roughly five days of uncertainty. That is a property of Vimshottari, not of this implementation, and the API states it rather than letting precision be mistaken for accuracy.\n\n**Computation only.** Periods, lords and boundaries. No indication, no prediction, no strength, no quality and no sandhi risk — whether a boundary matters is an interpretive claim this API does not make.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request, whatever depth is asked for.\n\nReturns the timeline at the requested `level`, defaulting to `mahadasha` — the nine periods of the 120-year cycle, the whole life at a glance. Deeper levels over the full cycle are large; use `/dasha/vimshottari/timeline` with a range for those.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"level\": \"mahadasha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The Vimshottari periods in force at an instant — POST /api/developer/v1/astrology/dasha/vimshottari/current",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/dasha/vimshottari/current",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "dasha",
+                "vimshottari",
+                "current"
+              ]
+            },
+            "description": "The Vimshottari periods in force at an instant\n\nVimshottari is the principal Vedic dasha system: a 120-year cycle of nine planetary periods whose starting point is fixed by the Moon's nakshatra at birth, and whose every period subdivides into nine sub-periods by the same proportional rule, five levels deep.\n\n**Conventions are published, because they change the answer.** The year is **365.25 days** exactly — not the Gregorian 365.2425, which drifts a full day over a cycle. The nakshatra width is exactly 360/27, held as a rational rather than a truncated decimal, because the elapsed fraction it produces is multiplied by up to twenty years. Every response states both, and they are frozen by `ruleset_version`.\n\n**The mahadasha at birth is a full period joined partway through**, not a short period the length of the balance. Its sub-periods are subdivided across the whole span, so those that had already elapsed at birth are real periods with timestamps before the birth instant — they are returned when the requested range reaches back to them.\n\n**Read `calculation.time_resolution_note` before trusting a timestamp to the second.** One second of birth-time uncertainty moves a mahadasha boundary by about two hours. A birth time known to the minute carries roughly five days of uncertainty. That is a property of Vimshottari, not of this implementation, and the API states it rather than letting precision be mistaken for accuracy.\n\n**Computation only.** Periods, lords and boundaries. No indication, no prediction, no strength, no quality and no sandhi risk — whether a boundary matters is an interpretive claim this API does not make.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request, whatever depth is asked for.\n\nReturns the chain in force at `at` (default: now), outermost first — mahadasha, antardasha, and so on to the requested `level`, which defaults to `prana` because one chain is cheap at any depth.\n\nThis reads the same engine the timeline endpoints use rather than computing separately, so the two can never disagree. Boundaries are half-open: an instant exactly on one belongs to the period beginning there.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"at\": \"2026-09-09T12:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vimshottari periods within a requested range — POST /api/developer/v1/astrology/dasha/vimshottari/timeline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/dasha/vimshottari/timeline",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "dasha",
+                "vimshottari",
+                "timeline"
+              ]
+            },
+            "description": "Vimshottari periods within a requested range\n\nVimshottari is the principal Vedic dasha system: a 120-year cycle of nine planetary periods whose starting point is fixed by the Moon's nakshatra at birth, and whose every period subdivides into nine sub-periods by the same proportional rule, five levels deep.\n\n**Conventions are published, because they change the answer.** The year is **365.25 days** exactly — not the Gregorian 365.2425, which drifts a full day over a cycle. The nakshatra width is exactly 360/27, held as a rational rather than a truncated decimal, because the elapsed fraction it produces is multiplied by up to twenty years. Every response states both, and they are frozen by `ruleset_version`.\n\n**The mahadasha at birth is a full period joined partway through**, not a short period the length of the balance. Its sub-periods are subdivided across the whole span, so those that had already elapsed at birth are real periods with timestamps before the birth instant — they are returned when the requested range reaches back to them.\n\n**Read `calculation.time_resolution_note` before trusting a timestamp to the second.** One second of birth-time uncertainty moves a mahadasha boundary by about two hours. A birth time known to the minute carries roughly five days of uncertainty. That is a property of Vimshottari, not of this implementation, and the API states it rather than letting precision be mistaken for accuracy.\n\n**Computation only.** Periods, lords and boundaries. No indication, no prediction, no strength, no quality and no sandhi risk — whether a boundary matters is an interpretive claim this API does not make.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request, whatever depth is asked for.\n\nReturns only the periods overlapping `range_start`..`range_end`, at the requested `level` (default `antardasha`). Periods outside the window are never computed, so five levels over one year is cheap where five levels over the full cycle would be 66,429 periods.\n\nA request that would exceed 5,000 periods is **refused**, with the count and how to narrow it — not silently truncated. A clipped timeline is indistinguishable from a complete one at the far end, and a caller would build on it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Classical yoga detection for a birth chart — POST /api/developer/v1/astrology/yogas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/yogas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "yogas"
+              ]
+            },
+            "description": "Classical yoga detection for a birth chart\n\nTests a curated catalogue of classical yogas against the chart and returns each with **structured evidence** for why it fired — the facts, the grahas and the bhavas, each carrying a stable machine key you can switch on.\n\n**Absent yogas are returned too**, so you can tell 'checked and did not hold' from 'not checked'. Filter on `present` for the ones that do.\n\n**There is no strength score.** No defensible calculation exists for most of these yogas, and a plausible-looking number would make the result appear more authoritative than it is. Classical strength assessment is Shadbala's job and a separate product.\n\n**The catalogue is curated, not long.** Yogas whose classical rules do not converge — Neecha Bhanga Raja Yoga and Lakshmi Yoga among them — are listed in `unsupported` with the reason rather than implemented on one arbitrary reading. Every yoga that IS returned carries the exact `convention` applied, because several have variant readings.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"yogas\": [\n    \"gaja_kesari\",\n    \"hamsa\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Classical dosha detection for a birth chart — POST /api/developer/v1/astrology/doshas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/doshas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "doshas"
+              ]
+            },
+            "description": "Classical dosha detection for a birth chart\n\nTests the dosha catalogue against the chart, with structured evidence for each.\n\n**Every dosha declares its provenance.** Several of the best known — Kala Sarpa, Shrapit, the Grahan doshas — are `modern` rather than `classical`: they do not appear in the Parashari corpus. They are computed because they are deterministic and widely requested, but a caller building a product on them should know which they have.\n\n**Mitigating conditions are reported, not applied.** The classical cancellations for Mangal Dosha number in the dozens and the sources disagree. Rather than silently clearing a dosha you asked about, the well-attested mitigations come back in `mitigations` while the dosha stays `present`. You see both facts and decide — auto-cancelling would destroy information and make an interpretive judgement on your behalf.\n\n**Mangal Dosha is reported from all three reference points** — lagna, Chandra and Shukra — separately, because they routinely disagree and a single boolean would erase that.\n\n**No remedies.** Not now and not from this API.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"doshas\": [\n    \"manglik\",\n    \"kala_sarpa\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Graha drishti, dignity and bhava lordship — POST /api/developer/v1/astrology/aspects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/aspects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "aspects"
+              ]
+            },
+            "description": "Graha drishti, dignity and bhava lordship\n\nThe classical rule substrate for a chart: which grahas aspect which bhavas, how well placed each graha is, and who rules each bhava.\n\n**One endpoint, because the questions travel together.** A developer asking what aspects the 7th almost always also wants to know who rules it and how well placed that lord is. Three endpoints would make the common case three metered calls.\n\n**Parashari graha drishti, and it says so.** Every graha aspects the 7th; Mangala also the 4th and 8th, Guru the 5th and 9th, Shani the 3rd and 10th. Jaimini rashi drishti is a different system answering the same question differently and is **not** blended in. What the nodes were given, and what was withheld, is stated in `node_convention`.\n\n**Dignity is the full panchadha maitri** — the natural relationship compounded with the temporal one — and all three tiers are returned so you can see how the compound was reached. Moolatrikona is treated as the degree RANGE it classically is, not as a whole sign, so a graha high in its own sign is reported as own-sign rather than promoted.\n\n**Rahu and Ketu report `supported: false`.** They have no classical dignity the sources agree on; the competing modern tables contradict each other and none is applied.\n\n**Benefic and malefic are chart-resolved.** Chandra is benefic only while bright and Budha takes the nature of its company — a flat list would be wrong for half of all charts.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bhinnashtakavarga and Sarvashtakavarga bindu tables — POST /api/developer/v1/astrology/ashtakavarga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/ashtakavarga",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "ashtakavarga"
+              ]
+            },
+            "description": "Bhinnashtakavarga and Sarvashtakavarga bindu tables\n\nThe classical benefic-point system. For each of seven grahas, each of eight contributors — the same seven plus the lagna — grants a bindu to certain houses counted from where that contributor stands. Summed per rashi that is the graha's Bhinnashtakavarga; the seven added together are the Sarvashtakavarga.\n\n**The totals are the proof.** Each table sums to a fixed classical figure — 48, 49, 39, 54, 56, 52 and 39 — and the Sarvashtakavarga always totals **337**. Those are properties of the tables rather than of any chart, so they hold in every response and a transcription error anywhere in the fifty-six benefic-place rows could not produce them.\n\n**Rahu and Ketu are excluded.** They have no classical benefic-point table, and inventing one would put fabricated numbers in a system whose whole value is that its arithmetic is checkable.\n\n**Both reductions are returned** — trikona shodhana, then ekadhipatya shodhana applied to that result. Several readings of each exist; the ones applied are stated in `shodhana_convention` and frozen by `ruleset_version`.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ashtakoota (Guna Milan) compatibility between two birth moments — POST /api/developer/v1/astrology/matching/ashtakoota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/matching/ashtakoota",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "matching",
+                "ashtakoota"
+              ]
+            },
+            "description": "Ashtakoota (Guna Milan) compatibility between two birth moments\n\nScores the eight kootas — Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi — out of 36, from the two Moon positions.\n\n**Preview.** This Preview does not yet implement the complete set of traditional horoscope-matching conditions. Ashtakoota is complete, every koota and every exception, and pair Mangal (Kuja Dosha) is reported beside it. The scoring convention is a named secondary compilation rather than the frozen primary authority, which is in `data.limitations` and `data.provenance` on every response, not only in this description.\n\n**The variant is named, because variants disagree.** The ruleset is `matching.charak.v1` — Charak, *Elements of Vedic Astrology*, ch. 27, Tables XXVII-2 to XXVII-6. Its `evidence_class` is `SECONDARY_UNVERIFIED`. Where another table was read and deliberately not applied, `provenance.secondary_sources_recorded_not_used` says so, so a total that differs from another site is explicable rather than mysterious. A score published without naming its convention would be an opinion presented as a calculation.\n\n**The birth place is optional, and only Mangal uses it.** Ashtakoota reads only the Moon, which is geocentric: the same longitude from Mumbai or Oslo, so the 36 never depends on the place. Mangal counts houses from the lagna, so it needs `latitude`, `longitude` and an exact `time` for each person; without them `data.mangal` reports `not_assessed`, which is not the same as no Mangal. Both-Manglik cancellation and the Saturn/Rahu/Ketu/Sun counterbalance are reported by name.\n\n**An unknown birth time is supported, not guessed.** Omit `time` and the Moon becomes the arc it travels across that whole civil day; every koota that could change inside the arc returns `withheld`, and so does the total. The Moon covers ~13.2° a day, so expect most kootas to be withheld. Nothing is assumed — noon in particular is not assumed. If the user knows roughly when, send `time_window` (`night`, `morning`, `afternoon` or `evening`): the Moon becomes a six-hour arc and far fewer kootas are withheld.\n\n**Withheld is not zero.** A withheld koota has `points: null` and `withheld: true`. There is **no partial total**: if any koota is withheld, `total` and `band` are null, because the sources score all eight from one Moon position and offer no partial figure.\n\n**Roles matter and are not guessed.** Three kootas are role-ordered in the source tables. Send `roles: \"unknown\"` when you do not know which party is which and those kootas are withheld rather than scored in an assumed direction.\n\n**`reason` is the API contract, `detail` is display text.** Switch on `reason` — e.g. `nadi_moon_lord_eases`, which marks the one recorded product judgement in the ruleset: a Moon-sign-lord exception that eases Nadi dosha without restoring its 8 points. Surface that to a reader; other tables award the full 8 and a user who has checked elsewhere will ask why.\n\n**No recommendation.** No verdict on a marriage, no ranking of candidates, no advice. A `band` is the source's own classical label for a total, with the source's thresholds.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groom\": {\n    \"date\": \"1992-03-04\",\n    \"time\": \"14:35\",\n    \"timezone\": \"Asia/Kolkata\",\n    \"latitude\": 19.076,\n    \"longitude\": 72.8777\n  },\n  \"bride\": {\n    \"date\": \"1992-03-04\",\n    \"time\": \"14:35\",\n    \"timezone\": \"Asia/Kolkata\",\n    \"latitude\": 19.076,\n    \"longitude\": 72.8777\n  },\n  \"roles\": \"known\",\n  \"ayanamsa\": \"LAHIRI\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Personality profile: six natal life-area scores and the element balance — POST /api/developer/v1/astrology/personality",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/astrology/personality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "astrology",
+                "personality"
+              ]
+            },
+            "description": "Personality profile: six natal life-area scores and the element balance\n\nScores six life areas from the birth chart: Career & Authority, Growth & Wealth, Love & Relationships, Health & Home, Action & Ambition and Loss & Liberation. Each area combines its primary house (50%), supporting houses (30%) and natural significators (20%), judged by house lord dignity, placement, occupants and aspects, with Neecha Bhanga applied. The raw value is ranked against 3,000 real charts, so about a quarter of charts read Weak, half Moderate and a quarter Strong, and areas compare fairly.\n\n**Preview.** `scoring_version` names the rules a score was computed under; quote it when storing one.\n\n**An exact birth time is required.** Every area counts houses from the ascendant.\n\n**Computation only.** No narrative, no prediction and no advice.\n\n**Computation only.** The response says what holds and why. It never says what any of it means — no prediction, no remedy, no severity and no strength score. Interpretation is a separate layer and is deliberately absent from this one.\n\n**Authentication.** `X-API-Key: pk_...` or `Authorization: Bearer pk_...`. Metered as one request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"1990-01-15\",\n  \"time\": \"10:30:00\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Platform · /api/developer/v1 alias",
+      "item": [
+        {
+          "name": "Current plan, quota and consumption — GET /api/developer/v1/usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/developer/v1/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "developer",
+                "v1",
+                "usage"
+              ]
+            },
+            "description": "Current plan, quota and consumption\n\nReports the calling key's plan, billing state and consumption for the current billing period (a calendar month in UTC). Free — this endpoint does not consume quota, because a client should never have to spend quota to find out it is running out."
+          }
+        }
+      ]
+    }
+  ]
+}
